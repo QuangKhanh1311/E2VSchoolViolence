@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-stream Motion-Emotion Network (DME-Net) - Project Page</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <header class="header">
+        <h1 class="title">UE-E2V: A Multi-Level Dataset for Early-to-Violence Recognition in School Environments</h1>
+        <div class="authors">
+            <a href="#">Author Name 1</a>, <a href="#">Author Name 2</a>, <a href="#">Author Name 3</a>
+        </div>
+        <div class="affiliations">
+            Department [Department Name], University [University Name]<br>
+            Research Institute [If any]
+        </div>
+    </header>
+
+    <div class="btn-group">
+        <a href="link_to_your_paper.pdf" target="_blank" class="btn btn-paper">📄 Read Paper</a>
+        <a href="link_to_your_dataset" target="_blank" class="btn btn-dataset">💾 Download Dataset</a>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Abstract</h2>
+        <p class="abstract-text">
+    School violence detection remains a critical problem, yet existing video-based datasets largely focus on reactive binary classification, overlooking early-stage aggressive behaviors that precede physical violence. In this paper, the UE-E2V dataset (Early-to-Violence School Aggression) is introduced. This is a novel video dataset for violence recognition in educational settings. UE-E2V provides 2,600 high-quality, surveillance-style video clips captured in classrooms and corridors, organized according to a three-level behavioral taxonomy: Non-Violence, Pre-Violence, and Violence. The dataset explicitly annotates typical Non-Violence activities, seven escalating Pre-Violence behaviors, and seven explicit violent actions, enabling the study of behavioral progression in realistic school environments. State-of-the-art RGB-based and skeleton-based action recognition models are evaluated on both stage-level (3-class) and behavior-level (7-class) classification tasks. Experimental results show that RGB-based models consistently outperform skeleton-based approaches, highlighting the importance of visual context in distinguishing different stages of aggression. Besides, skeleton-based methods are more sensitive to occlusions and complex human interactions, leading to degraded performance, particularly in fine-grained behavior recognition.
+UE-E2V dataset is a valuable resource for advancing research on violence recognition and understanding behavioral escalation in school environments.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Dataset Overview</h2>
+        <img src="images/dataset_overview.png" alt="Dataset Overview" class="img-center">
+        <p class="img-caption">Figure 1: Comprehensive illustration of the entire Dataset.</p>
+    </section>
+
+<section class="section">
+        <h2 class="section-title">Dataset Constructions</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <img src="images/camera_angle.png" alt="Camera angles setup">
+                <div class="stat-caption">Camera Angle Setup</div>
+            </div>
+            <div class="stat-item">
+                <img src="images/VisualizeRemoveSample.png" alt="Escalation process visualization">
+                <div class="stat-caption">Examples of invalid segments that do not satisfy the annotation criteria.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Data Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <img src="images/data_chart.png" alt="Data distribution chart">
+                <div class="stat-caption">Data Distribution Chart</div>
+            </div>
+            <div class="stat-item">
+                <img src="images/DataSplit.jpg" alt="Prediction process visualization">
+                <div class="stat-caption">Data Split for Stage-level (3 Classes) and Behavior-level (7 Classes) Classification on the UE-E2V Dataset</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Behavior Details (By Class)</h2>
+        
+        <div id="classes-container"></div>
+        
+        <script>
+            // Data array for 15 classes, updated with groups, and clean names
+            const classesData = [
+                // Class: Non-Violence
+                { id: 1, name: "Non-Violence", group: "nv", vid1: "videos/c1_1.mp4", vid2: "videos/c1_2.mp4" },
+                
+                // Class: Pre-Violence (Classes 2 to 8)
+                { id: 2, name: "Knuckle Cracking", group: "pv", vid1: "videos/c2_1.mp4", vid2: "videos/c2_2.mp4" },
+                { id: 3, name: "Pointing", group: "pv", vid1: "videos/c3_1.mp4", vid2: "videos/c3_2.mp4" },
+                { id: 4, name: "Stretching Arms and Shoulders", group: "pv", vid1: "videos/c4_1.mp4", vid2: "videos/c4_2.mp4" },
+                { id: 5, name: "Collar Grabbing", group: "pv", vid1: "videos/c5_1.mp4", vid2: "videos/c5_2.mp4" },
+                { id: 6, name: "Pushing", group: "pv", vid1: "videos/c6_1.mp4", vid2: "videos/c6_2.mp4" },
+                { id: 7, name: "Violating Personal Space", group: "pv", vid1: "videos/c7_1.mp4", vid2: "videos/c7_2.mp4" },
+                { id: 8, name: "Punching One's Own Hand", group: "pv", vid1: "videos/c8_1.mp4", vid2: "videos/c8_2.mp4" },
+                
+                // Class: Violence (Remaining classes, 9 to 15)
+                { id: 9, name: "Strangling", group: "v", vid1: "videos/c9_1.mp4", vid2: "videos/c9_2.mp4" },
+                { id: 10, name: "Kicking", group: "v", vid1: "videos/c10_1.mp4", vid2: "videos/c10_2.mp4" },
+                { id: 11, name: "Striking with an Object", group: "v", vid1: "videos/c11_1.mp4", vid2: "videos/c11_2.mp4" },
+                { id: 12, name: "Hitting", group: "v", vid1: "videos/c12_1.mp4", vid2: "videos/c12_2.mp4" },
+                { id: 13, name: "Headlock", group: "v", vid1: "videos/c13_1.mp4", vid2: "videos/c13_2.mp4" },
+                { id: 14, name: "Knee Strike", group: "v", vid1: "videos/c14_1.mp4", vid2: "videos/c14_2.mp4" },
+                { id: 15, name: "Physical Struggle", group: "v", vid1: "videos/c15_1.mp4", vid2: "videos/c15_2.mp4" }
+            ];
+
+            const container = document.getElementById('classes-container');
+            
+            // State variable to track the current group and insert boundaries
+            let currentGroup = null;
+
+            classesData.forEach(cls => {
+                // Check if group changed to insert heading
+                if (cls.group !== currentGroup) {
+                    currentGroup = cls.group;
+                    let groupHeadingText = '';
+                    let groupHeadingClass = '';
+                    if (currentGroup === 'nv') {
+                        groupHeadingText = 'Class: Non-Violence';
+                        groupHeadingClass = 'nv-group-header';
+                    } else if (currentGroup === 'pv') {
+                        groupHeadingText = 'Class: Pre-Violence';
+                        groupHeadingClass = 'pv-group-header';
+                    } else if (currentGroup === 'v') {
+                        groupHeadingText = 'Class: Violence';
+                        groupHeadingClass = 'v-group-header';
+                    }
+                    const headingHTML = `<h3 class="behavior-group-header ${groupHeadingClass}">${groupHeadingText}</h3>`;
+                    container.innerHTML += headingHTML;
+                }
+
+                // Map group code to text color class
+                const textClass = cls.group === 'nv' ? 'nv-text' : (cls.group === 'pv' ? 'pv-text' : 'v-text');
+
+                // Updated HTML creation, including the group color class for name
+                const classHTML = `
+                    <div class="class-container">
+                        <h4 class="class-name ${textClass}">${cls.name}</h4>
+                        <div class="video-grid">
+                            <video controls preload="metadata">
+                                <source src="${cls.vid1}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video controls preload="metadata">
+                                <source src="${cls.vid2}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += classHTML;
+            });
+        </script>
+    </section>
+
+</div>
+
+</body>
+</html>
