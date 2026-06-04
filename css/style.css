@@ -63,10 +63,13 @@ body {
     margin-bottom: 25px;
 }
 
-/* Buttons */
+/* =========================
+   Buttons
+========================= */
 .btn-group {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 15px;
     margin-bottom: 40px;
 }
@@ -74,28 +77,63 @@ body {
 .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
+
     padding: 10px 24px;
     font-size: 1rem;
     font-weight: 600;
+
     color: #fff;
     text-decoration: none;
+
     border-radius: 30px;
-    transition: opacity 0.2s, transform 0.2s;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
 
 .btn:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+    opacity: 0.95;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
 }
 
-.btn-paper { 
-    background-color: var(--primary-color); 
+/* Paper Button */
+.btn-paper {
+    background-color: var(--primary-color);
 }
 
-.btn-dataset { 
-    background-color: var(--dataset-color); 
+/* Dataset Button */
+.btn-dataset {
+    background-color: var(--dataset-color);
 }
 
+/* GitHub Button */
+.btn-code {
+    background-color: #24292e;
+}
+
+.btn-code:hover {
+    background-color: #1b1f23;
+}
+/* =========================
+   GIF Showcase
+========================= */
+.gif-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0 40px 0;
+    flex-wrap: wrap;
+}
+
+.gif-row img {
+    width: 31%;
+    min-width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    object-fit: cover;
+}
 /* Sections */
 .section {
     margin-bottom: 50px;
